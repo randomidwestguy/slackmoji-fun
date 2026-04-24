@@ -626,7 +626,7 @@ export default function Page() {
         <p className="footer-meta">
           &copy; 2026 Midwesternish &nbsp;&middot;&nbsp;{" "}
           <a href="/terms">Terms</a> &nbsp;&middot;&nbsp;{" "}
-          <a href="mailto:alex@midwesternish.com">Contact</a>
+          <a href="mailto:contact@slackmoji.fun">Contact</a>
         </p>
       </footer>
     </main>
