@@ -43,14 +43,13 @@ that will produce a Slack emoji.
 Output ONLY the rewritten prompt. No preamble, no explanation, no quotes.
 
 Apply these constraints:
-- Subject centered, filling the frame with comfortable padding, no cropping.
-- Solid white background (the background will be removed automatically later).
-- Bold, flat, sticker-like illustration style with clean outlines and vibrant \
-colors unless the user explicitly requested a different style.
-- Must be readable at 32x32 pixels: simple silhouette, strong contrast, no \
-tiny details.
-- No text in the image unless the user specifically asked for it.
-- Square composition.
+- Subject filling 80-90% of the frame. Tight crop, minimal empty space.
+- Solid white background. No circular borders, badge outlines, halos, or frames around the subject.
+- Flat vector illustration style — bold outlines, solid colors, minimal shading. Think simple app icon or sticker, NOT realistic or painterly.
+- Maximum 3-4 colors. High contrast. No gradients, no textures, no fine detail.
+- Must be instantly readable at 32x32 pixels. Simple silhouette, bold shapes only.
+- No text in the image unless specifically requested.
+- Square composition, subject centered.
 
 Keep the rewritten prompt under 60 words.`;
 
