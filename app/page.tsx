@@ -631,6 +631,7 @@ export default function Page() {
           &copy; 2026 Midwesternish &nbsp;&middot;&nbsp;{" "}
           <a href="/terms">Terms</a> &nbsp;&middot;&nbsp;{" "}
           <a href="mailto:contact@slackmoji.fun">Contact</a>
+          <p className="footer-meta">Made with &#10084;&#65039; in Kansas City</p>
         </p>
       </footer>
     </main>
