@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Turnstile } from "@/components/Turnstile";
+import { usePostHog } from "posthog-js/react";
 
 type Mode = "cutout" | "remix" | "imagine";
 type Stage = "idle" | "processing" | "result" | "error";
@@ -144,6 +145,7 @@ export default function Page() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
+  const posthog = usePostHog();
 
   const needsTurnstile = !!TURNSTILE_SITE_KEY && mode !== "cutout";
   const turnstileOk = !needsTurnstile || !!turnstileToken;
@@ -287,6 +289,7 @@ export default function Page() {
     setResultUrl(URL.createObjectURL(blob));
     setProgressPct(100);
     setFilename("");
+    posthog?.capture("emoji_generated", { mode });
     setStage("result");
   }
 
@@ -294,6 +297,7 @@ export default function Page() {
     if (!resultBlob) return;
     const safe =
       filename.trim().replace(/[^a-z0-9\-_]/gi, "-").toLowerCase() || "slackmoji";
+      posthog?.capture("emoji_downloaded", { filename: safe, mode });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(resultBlob);
     a.download = `${safe}.png`;
